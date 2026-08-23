@@ -1,0 +1,1118 @@
+<title>출판진흥원 실습 프롬프트북</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+/>
+
+<style>
+  :root {
+    --ground: #f5f7f9;
+    --card: #ffffff;
+    --card-2: #eef3f8;
+    --ink: #16181c;
+    --ink-2: #3d434d;
+    --muted: #6a7180;
+    --faint: #9aa1ad;
+    --rule: #e1e6ec;
+    --rule-2: #d3dae3;
+    --navy: #003469;
+    --navy-soft: #e8eef6;
+    --brick: #ae3a1e;
+    --brick-soft: #f8ebe7;
+    --ok: #1f6b4f;
+    --ok-soft: #e6f2ec;
+    --shadow: 0 1px 2px rgba(0, 32, 72, 0.06), 0 4px 14px rgba(0, 32, 72, 0.05);
+    --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #12151a;
+      --card: #1a1e25;
+      --card-2: #212832;
+      --ink: #e9edf3;
+      --ink-2: #c2c9d4;
+      --muted: #949cab;
+      --faint: #6b7382;
+      --rule: #2a3038;
+      --rule-2: #39414c;
+      --navy: #8fb4dc;
+      --navy-soft: #1b2735;
+      --brick: #e3907a;
+      --brick-soft: #2d211d;
+      --ok: #79c9a5;
+      --ok-soft: #16281f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --on-accent: #12151a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #12151a;
+    --card: #1a1e25;
+    --card-2: #212832;
+    --ink: #e9edf3;
+    --ink-2: #c2c9d4;
+    --muted: #949cab;
+    --faint: #6b7382;
+    --rule: #2a3038;
+    --rule-2: #39414c;
+    --navy: #8fb4dc;
+    --navy-soft: #1b2735;
+    --brick: #e3907a;
+    --brick-soft: #2d211d;
+    --ok: #79c9a5;
+    --ok-soft: #16281f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --on-accent: #12151a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family:
+      "IBM Plex Sans KR",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Apple SD Gothic Neo",
+      "Malgun Gothic",
+      sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px 100px;
+  }
+
+  /* ── header ── */
+  header.top {
+    padding: 44px 0 26px;
+  }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-size: clamp(26px, 5.5vw, 34px);
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .dek {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 15px;
+    max-width: 60ch;
+  }
+  .hint {
+    margin: 18px 0 0;
+    padding: 13px 16px;
+    background: var(--navy-soft);
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .hint b {
+    color: var(--ink);
+  }
+
+  /* ── sticky nav ── */
+  nav.steps {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 0 -20px;
+    padding: 10px 20px;
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips a {
+    flex: 0 0 auto;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 5px 11px;
+    border: 1px solid var(--rule-2);
+    border-radius: 99px;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .chips a:hover,
+  .chips a:focus-visible {
+    color: var(--navy);
+    border-color: var(--navy);
+    background: var(--navy-soft);
+  }
+  .chips a.on {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--on-accent);
+  }
+
+  /* ── section ── */
+  section {
+    padding: 38px 0 8px;
+    scroll-margin-top: 64px;
+  }
+  .sechead {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brick);
+    letter-spacing: 0.06em;
+  }
+  h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 60ch;
+  }
+
+  /* ── card ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .card.done {
+    border-color: var(--ok);
+  }
+  .chead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px 12px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ctitle {
+    font-size: 14px;
+    font-weight: 600;
+    flex: 1;
+    min-width: 0;
+  }
+  .where {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--card-2);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .where.chat {
+    background: var(--navy-soft);
+    color: var(--navy);
+  }
+  .where.cw {
+    background: var(--brick-soft);
+    color: var(--brick);
+  }
+  pre {
+    margin: 0;
+    padding: 16px;
+    background: var(--card);
+    font-family: "IBM Plex Mono", "IBM Plex Sans KR", monospace;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink-2);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+  }
+  .cfoot {
+    display: flex;
+    gap: 8px;
+    padding: 0 14px 14px;
+  }
+  button.copy {
+    flex: 1;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: var(--on-accent);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  button.copy:hover {
+    opacity: 0.88;
+  }
+  button.copy.ok {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: var(--on-accent);
+  }
+  button.mark {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px 13px;
+    border-radius: 7px;
+    border: 1px solid var(--rule-2);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  button.mark.on {
+    border-color: var(--ok);
+    color: var(--ok);
+    background: var(--ok-soft);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--brick);
+    outline-offset: 2px;
+  }
+
+  /* ── expect ── */
+  details.exp {
+    border-top: 1px solid var(--rule);
+    background: var(--card-2);
+  }
+  details.exp summary {
+    cursor: pointer;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    list-style: none;
+  }
+  details.exp summary::-webkit-details-marker {
+    display: none;
+  }
+  details.exp summary::before {
+    content: "▸ ";
+    color: var(--faint);
+  }
+  details.exp[open] summary::before {
+    content: "▾ ";
+  }
+  details.exp .body {
+    padding: 0 16px 14px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  details.exp ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  details.exp li {
+    margin: 0 0 4px;
+  }
+
+  /* ── steps list ── */
+  ol.walk {
+    counter-reset: w;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px;
+  }
+  ol.walk li {
+    counter-increment: w;
+    position: relative;
+    padding: 0 0 0 30px;
+    margin: 0 0 9px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  ol.walk li::before {
+    content: counter(w);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+  }
+  code {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.9em;
+    background: var(--card-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+
+  /* ── link list ── */
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .links a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .links a:last-child {
+    border-bottom: none;
+  }
+  .links a:hover {
+    background: var(--card-2);
+  }
+  .links .lname {
+    font-weight: 600;
+    flex: 0 0 auto;
+  }
+  .links .lurl {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── note ── */
+  .note {
+    padding: 14px 16px;
+    border-left: 3px solid var(--brick);
+    background: var(--brick-soft);
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    margin: 0 0 14px;
+  }
+  .note b {
+    color: var(--ink);
+  }
+  .note.calm {
+    border-left-color: var(--navy);
+    background: var(--navy-soft);
+  }
+
+  footer {
+    margin-top: 52px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  @media (max-width: 560px) {
+    .wrap {
+      padding: 0 14px 80px;
+    }
+    nav.steps {
+      margin: 0 -14px;
+      padding: 9px 14px;
+    }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">한국출판문화산업진흥원 · 2026.08.24</p>
+    <h1>생성형 AI 활용 특강<br />실습 프롬프트북</h1>
+    <p class="dek">
+      강의에서 쓰는 프롬프트를 순서대로 담았습니다. <b>복사</b>를 누르고 클로드
+      입력창에 그대로 붙여넣으세요.
+    </p>
+    <p class="hint">
+      <b>지금 못 따라오셔도 괜찮습니다.</b> 이 페이지는 강의가 끝난 뒤에도
+      그대로 열립니다. 집에서 천천히 해보시고, 막히면 맨 아래 메일로 물어보세요.
+    </p>
+  </header>
+
+  <nav class="steps" aria-label="단계 이동">
+    <div class="chips">
+      <a href="#s0">준비</a>
+      <a href="#s1">야옹이 스킬</a>
+      <a href="#s2">교정 스킬 만들기</a>
+      <a href="#s3">사전 연결</a>
+      <a href="#s4">워드 메모</a>
+      <a href="#s5">저작권 스킬</a>
+      <a href="#s6">교차 검토</a>
+      <a href="#s7">링크</a>
+      <a href="#s8">막힐 때</a>
+    </div>
+  </nav>
+
+  <!-- 0 -->
+  <section id="s0">
+    <div class="sechead">
+      <span class="num">준비</span>
+      <h2>시작하기 전에</h2>
+    </div>
+    <p class="subtitle">
+      스킬을 올릴 자리를 먼저 열어둡니다. 여기서 막히는 분이 가장 많습니다.
+    </p>
+    <ol class="walk">
+      <li>클로드에 로그인합니다. <b>무료 계정도 됩니다.</b></li>
+      <li>
+        왼쪽 아래 <code>사용자 지정</code> → <code>스킬</code>로 들어갑니다.
+      </li>
+      <li>
+        오른쪽 위 <code>추가</code> → <code>스킬 업로드</code>를 누르고 받으신
+        ZIP 파일을 그대로 올립니다. <b>압축을 풀지 마세요.</b>
+      </li>
+      <li>목록에 나타난 스킬의 스위치를 <b>켭니다.</b></li>
+      <li>
+        같은 설정 화면에서 <code>기능</code> → <b>코드 실행</b>이 켜져 있는지
+        확인합니다.
+      </li>
+    </ol>
+    <p class="note">
+      <b>스킬이 목록에 안 보인다면</b> 코드 실행이 꺼져 있을 가능성이 큽니다.
+      업로드 후 보안 검사에 1~2분 걸리기도 하니 잠시 기다렸다 새로고침해 보세요.
+    </p>
+    <p class="note calm">
+      파일을 주고받는 작업(워드 파일 교정 등)은 <b>Cowork</b>에서 합니다.
+      Cowork와 Claude Code는 Pro 계정(월 20달러)부터입니다. 채팅창 실습은 무료
+      계정으로 끝까지 따라올 수 있습니다.
+    </p>
+  </section>
+
+  <!-- 1 -->
+  <section id="s1">
+    <div class="sechead">
+      <span class="num">1</span>
+      <h2>야옹이 스킬로 감 잡기</h2>
+    </div>
+    <p class="subtitle">
+      세상에서 제일 쓸모없는 스킬입니다. 같은 스킬을 세 군데에서 돌려보면
+      환경마다 무엇이 다른지 한눈에 보입니다.
+    </p>
+
+    <div class="card" data-k="p1">
+      <div class="chead">
+        <span class="ctitle">글 하나에 붙여보기</span
+        ><span class="where chat">채팅창</span>
+      </div>
+      <pre>
+야옹이 스킬로 아래 글을 고쳐줘.
+
+===
+
+## 편집자의 하루
+
+원고가 도착하면 가장 먼저 하는 일은 처음부터 끝까지 한 번 읽는 것입니다. 고칠 곳을 찾기 위해서가 아니라, 이 책이 독자에게 무엇을 주려는 글인지 파악하기 위해서입니다.
+
+두 번째 읽을 때부터 연필을 듭니다. 이때 보는 것은 크게 세 가지입니다.
+
+- 표기가 우리 지침과 맞는지
+- 문장이 길어 숨이 찬 곳은 없는지
+- 저자가 하려던 말이 정확히 전달되는지
+
+세 번째 읽기는 소리 내어 읽습니다. 눈으로만 볼 때는 넘어가던 어색한 리듬이 입으로 읽으면 걸립니다. 좋은 문장은 대체로 읽기 좋은 문장입니다.
+
+===</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>이렇게 나오면 성공입니다</summary>
+        <div class="body">
+          <ul>
+            <li>문단 <b>세 개</b> 끝에만 <code>(야옹)</code>이 붙습니다</li>
+            <li>제목 「편집자의 하루」에는 안 붙습니다</li>
+            <li>목록 세 줄에도 안 붙습니다</li>
+            <li>맨 아래에 <code>총 3번 야옹했습니다.</code>가 나옵니다</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" data-k="p1b">
+      <div class="chead">
+        <span class="ctitle">스킬이 규칙을 읽었는지 확인하기</span
+        ><span class="where chat">채팅창</span>
+      </div>
+      <pre>제목과 목록에는 왜 (야옹)을 안 붙였어?</pre>
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>왜 이걸 물어보나요</summary>
+        <div class="body">
+          "스킬에 그렇게 적혀 있어서"라고 답합니다. 스킬이 명령이 아니라
+          <b>읽고 따르는 규칙 문서</b>라는 걸 직접 확인하는 질문입니다.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" data-k="p2">
+      <div class="chead">
+        <span class="ctitle">워드 파일 하나 통째로</span
+        ><span class="where cw">Cowork</span>
+      </div>
+      <pre>
+올린 워드 파일을 야옹이 스킬로 고쳐서 워드 파일로 돌려줘. 원본은 그대로 두고 사본으로 만들어줘.</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>이렇게 나오면 성공입니다</summary>
+        <div class="body">
+          대화창에 글이 아니라 <b>내려받을 수 있는 .docx 파일</b>이 나옵니다.
+          열어보면 문단 끝에만 (야옹)이 붙어 있고 제목·목록은 그대로입니다.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" data-k="p3">
+      <div class="chead">
+        <span class="ctitle">폴더째 여러 파일</span
+        ><span class="where cw">Cowork · Code</span>
+      </div>
+      <pre>
+이 폴더의 워드 파일을 전부 야옹이 스킬로 고쳐줘.
+원본은 두고 "야옹본" 폴더에 사본으로 저장하고, 파일별 야옹 횟수를 표로 정리해줘.</pre
+      >
+      <div class="cfoot"></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="sechead">
+      <span class="num">2</span>
+      <h2>우리 교정 스킬 만들기</h2>
+    </div>
+    <p class="subtitle">
+      새로 쓰지 않습니다. 회사에 이미 있는 문서를 올리는 것으로 시작합니다.
+    </p>
+    <p class="note calm">
+      <b>재료는 무엇이든 됩니다.</b> 편집 규칙, 표기 원칙, 스타일 가이드, 자주
+      틀리는 말 목록 — 이름은 달라도 대부분 갖고 계실 겁니다. 없으면 다섯 줄만
+      적어서 올려도 스킬은 만들어집니다.
+    </p>
+
+    <div class="card" data-k="p4">
+      <div class="chead">
+        <span class="ctitle">규정 파일을 올리고</span
+        ><span class="where chat">채팅창</span>
+      </div>
+      <pre>
+업로드한 2개 파일은 우리 회사의 한국어 교정 규정입니다.
+이 규정으로 원고를 교정하고 결과를 엑셀로 내보내는 스킬을 만들어주세요.
+시트는 교정내역(원문/수정문/유형/근거), 통일필요, 확인필요, 요약 4개로 나눠주세요.</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>바로 안 만들고 되물어올 수 있습니다</summary>
+        <div class="body">
+          그게 정상입니다. 어떻게 나눌지, 기존 스킬과 겹치지 않는지 확인하는
+          질문이 옵니다. <b>답을 주고 나면 그때 만듭니다.</b> "만들어줘"보다
+          "이렇게 하는 게 좋을까요"가 결과가 좋은 이유이기도 합니다.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" data-k="p5">
+      <div class="chead">
+        <span class="ctitle">만들어진 스킬로 원고 교정하기</span
+        ><span class="where cw">Cowork</span>
+      </div>
+      <pre>올린 원고를 방금 만든 교정 스킬로 검토해줘.</pre>
+      <div class="cfoot"></div>
+    </div>
+
+    <div class="card" data-k="p6">
+      <div class="chead">
+        <span class="ctitle">결과가 마음에 안 들 때</span
+        ><span class="where chat">채팅창</span>
+      </div>
+      <pre>
+교정 결과를 보니 고치지 않아야 할 것까지 고쳤습니다.
+확실한 오류만 교정하고, 애매하면 "확인 필요"로 남기도록 스킬을 수정해주세요.</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>이 과정이 진짜입니다</summary>
+        <div class="body">
+          스킬은 한 번에 완성되지 않습니다.
+          <b>돌려보고 → 문제를 찾고 → 고쳐 달라고 하고 → 다시 돌리는</b> 반복이
+          품질을 만듭니다. 서너 번은 예사입니다.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="sechead">
+      <span class="num">3</span>
+      <h2>사전에 물어보게 하기</h2>
+    </div>
+    <p class="subtitle">
+      규정에 없는 말은 스킬도 모릅니다. 국립국어원 표준국어대사전에 직접
+      물어보게 만듭니다.
+    </p>
+
+    <ol class="walk">
+      <li>
+        아래 링크에서 <b>오픈 API 인증키</b>를 신청합니다. 무료이고 바로
+        발급됩니다.
+      </li>
+      <li>메일로 받은 키를 복사해 둡니다.</li>
+      <li>
+        클로드에게 키를 환경변수 <code>STDICT_API_KEY</code>로 넣어달라고
+        하거나, 스킬 실행 시 물어보면 그때 입력합니다.
+      </li>
+    </ol>
+    <div class="links" style="margin-bottom: 14px">
+      <a
+        href="https://stdict.korean.go.kr/openapi/openApiInfo.do"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="lname">표준국어대사전 오픈 API</span
+        ><span class="lurl">stdict.korean.go.kr/openapi/openApiInfo.do</span></a
+      >
+    </div>
+    <p class="note">
+      <b>인증키를 스킬 파일에 직접 적지 마세요.</b> 스킬을 남에게 주는 순간 키도
+      함께 넘어갑니다. 환경변수로 넣어두면 파일만 깨끗하게 공유됩니다.
+    </p>
+
+    <div class="card" data-k="p7">
+      <div class="chead">
+        <span class="ctitle">사전 조회 기능 붙이기</span
+        ><span class="where chat">채팅창</span>
+      </div>
+      <pre>
+앞에서 만든 교정 스킬을 업데이트해주세요.
+
+- 규정에 없는 단어가 나오면 국립국어원 표준국어대사전 오픈 API로 확인하도록 해주세요. (stdict.korean.go.kr/api/search.do)
+- 인증키는 스킬 파일에 직접 넣지 말고 환경변수 STDICT_API_KEY에서 읽어오게 해주세요. 키가 없으면 발급 방법을 안내하고 멈춰야 합니다.
+- 등재 여부, 품사, 사이시옷 표기, 붙임표(-)와 ⌒ 표시에 따른 띄어쓰기 판정을 확인해야 합니다.
+- API 조회가 안 되면 임의로 판단하지 말고 확인 불가로 표시해주세요.</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>이렇게 나오면 성공입니다</summary>
+        <div class="body">
+          같은 원고를 다시 돌리면 <b>잡히는 건수가 늘어납니다.</b> 늘어난 항목의
+          근거에 <code>(표준국어대사전 확인)</code> 같은 표시가 붙습니다.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <div class="sechead">
+      <span class="num">4</span>
+      <h2>결과를 워드로 받기</h2>
+    </div>
+    <p class="subtitle">
+      엑셀 표를 보고 원고에 사람이 다시 옮기는 일이 남아 있다면, 아직 반만
+      자동화된 것입니다.
+    </p>
+
+    <div class="card" data-k="p8">
+      <div class="chead">
+        <span class="ctitle">메모 형태로 바꾸기</span
+        ><span class="where chat">채팅창</span>
+      </div>
+      <pre>
+앞에서 만든 교정 스킬을 업데이트해주세요.
+
+- 엑셀 대신 [변경 전] [변경 후] [검토 이유] 형태의 메모로도 정리할 수 있게 해주세요.
+- 저자에게 전달할 글이므로 지적하는 느낌 없이 담백한 어조로 써야 합니다.
+- 반드시 수정 / 수정 제안 / 확인 요청으로 나누고, 반복 항목은 묶어주세요.</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>왜 어조까지 지정하나요</summary>
+        <div class="body">
+          저자가 읽는 글이기 때문입니다. 같은 내용도 "틀렸습니다"와 "이렇게 쓰는
+          편이 우리 규정에 맞습니다"는 받는 사람의 기분이 다릅니다.
+          <b>스킬에는 판단 기준뿐 아니라 어조도 적어둘 수 있습니다.</b>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <div class="sechead">
+      <span class="num">5</span>
+      <h2>저작권 스킬 — 가져와서 얹기</h2>
+    </div>
+    <p class="subtitle">
+      이번엔 처음부터 만들지 않습니다. 남이 만들어 둔 것을 가져와 그 위에 우리
+      것만 얹습니다.
+    </p>
+
+    <div class="card" data-k="p9">
+      <div class="chead">
+        <span class="ctitle">법령·판례 플러그인 설치</span
+        ><span class="where cw">Claude Code</span>
+      </div>
+      <pre>
+/plugin marketplace add legalize-kr/agent-skills
+
+/plugin install legalize-kr@legalize-kr-marketplace</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>설치 뒤에 할 일</summary>
+        <div class="body">
+          클로드를 다시 시작하면 스킬 목록에 <code>legalize-kr</code>이
+          나타납니다. 저장소가 갱신되면
+          <code>/plugin marketplace update</code>와
+          <code>/plugin update</code>로 받아옵니다.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" data-k="p10">
+      <div class="chead">
+        <span class="ctitle">설치가 됐는지 확인하기</span
+        ><span class="where cw">Claude Code</span>
+      </div>
+      <pre>점유취득시효 관련 판례를 찾아서 사건번호와 요지를 정리해줘.</pre>
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>이렇게 나오면 성공입니다</summary>
+        <div class="body">
+          지어낸 사건번호가 아니라
+          <b>국가법령정보센터에서 실제로 조회한</b> 판례가 사건번호와 함께
+          나옵니다.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" data-k="p11">
+      <div class="chead">
+        <span class="ctitle">만들기 전에 상의하기</span
+        ><span class="where chat">채팅창</span>
+      </div>
+      <pre>
+저작권 관련해서 질의 응답을 진행하는 스킬을 만들려고 합니다. /legalize-kr 플러그인(스킬)을 그대로 사용하는 것이 좋을지, 아니면 다른 스킬을 만드는 것이 좋을지 의견주세요. 저작권 관련해서 다양한 사례가 저장된 곳이 있다면 해당 사례가 포함된 새로운 스킬을 만드는 것이 좋을 것 같습니다. 해외 저작권 사례도 추가하면 좋을 것 같습니다.</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>오늘 가장 중요한 요령</summary>
+        <div class="body">
+          "만들어줘"라고 던지지 않고 <b>"어떻게 하는 게 좋을까요"</b>라고
+          물으면, 현황을 직접 조사한 뒤 설계안을 내놓습니다. 여기서 나온 답이
+          <b>"복제하지 말고 호출하라"</b>였습니다. 원본 데이터를 내 스킬에
+          복사해 두면 원본이 바뀔 때마다 낡아 갑니다.
+        </div>
+      </details>
+    </div>
+
+    <div class="card" data-k="p12">
+      <div class="chead">
+        <span class="ctitle">실제로 물어보기</span
+        ><span class="where chat">채팅창</span>
+      </div>
+      <pre>
+저작권 있는 이미지를 AI로 재가공하면 침해인가요? 문서로 정리해줘.</pre
+      >
+      <div class="cfoot"></div>
+    </div>
+    <p class="note">
+      <b>법률 자문이 아니라 초벌 정리입니다.</b> 최종 판단은 사람이 합니다. 실제
+      분쟁이 걸린 사안은 반드시 전문가에게 확인하세요.
+    </p>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <div class="sechead">
+      <span class="num">6</span>
+      <h2>다른 AI에게 검토받기</h2>
+    </div>
+    <p class="subtitle">
+      내가 만든 것을 내가 검토하면 같은 맹점을 반복합니다. 만든 것과 나온 것을
+      통째로 다른 AI에 넘깁니다.
+    </p>
+
+    <div class="card" data-k="p13">
+      <div class="chead">
+        <span class="ctitle">교차 검토 요청</span
+        ><span class="where">Codex 등</span>
+      </div>
+      <pre>
+업로드한 파일은 저작권 관련 질문에 대한 응답을 수행하는 스킬과 해당 스킬로 나온 결과물입니다.
+스킬과 결과물을 살펴보고 수정 사항이나 오류 사항을 PDF 문서로 정리해주세요.</pre
+      >
+      <div class="cfoot"></div>
+      <details class="exp">
+        <summary>그다음</summary>
+        <div class="body">
+          받은 검토 보고서를 <b>다시 클로드에 올려서</b> 고쳐 달라고 합니다. 이
+          왕복을 두세 번 하면 혼자서는 못 보던 오류가 걸러집니다.
+          <br /><br />규칙을 적어 둔 것과 실제로 작동하는 것은 다릅니다. 다른
+          AI는 그 규칙을 <b>실제로 실행해 보고</b> 허점을 찾아냅니다.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <div class="sechead">
+      <span class="num">7</span>
+      <h2>링크 모음</h2>
+    </div>
+    <p class="subtitle">강의에서 언급한 것들입니다.</p>
+    <div class="links">
+      <a
+        href="https://www.miricanvas.com/v2/ko/design2/v/84a9b4d6-3bbe-42c5-9f85-d8324c07fd6a"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="lname">강의 자료 보기</span><span class="lurl"></span
+      ></a>
+      <a
+        href="https://blog.naver.com/wikibooks/224243804279"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="lname">맞춤법 교정 스킬 만들기</span
+        ><span class="lurl">blog.naver.com/wikibooks/224243804279</span></a
+      >
+      <a
+        href="https://blog.naver.com/wikibooks/224370924636"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="lname">저작권 상담 비서 만들기</span
+        ><span class="lurl">blog.naver.com/wikibooks/224370924636</span></a
+      >
+      <a
+        href="https://stdict.korean.go.kr/openapi/openApiInfo.do"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="lname">표준국어대사전 오픈 API</span
+        ><span class="lurl">stdict.korean.go.kr</span></a
+      >
+      <a
+        href="https://github.com/legalize-kr/agent-skills"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="lname">legalize-kr 공개 법률 데이터</span
+        ><span class="lurl">github.com/legalize-kr/agent-skills</span></a
+      >
+      <a
+        href="https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+        target="_blank"
+        rel="noopener"
+      >
+        <span class="lname">스킬 공식 안내 (앤트로픽)</span
+        ><span class="lurl">support.claude.com</span></a
+      >
+      <a href="https://claude.com/pricing" target="_blank" rel="noopener">
+        <span class="lname">요금제 확인</span
+        ><span class="lurl">claude.com/pricing</span></a
+      >
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <div class="sechead">
+      <span class="num">8</span>
+      <h2>막힐 때</h2>
+    </div>
+    <p class="subtitle">현장에서 가장 자주 나오는 것들만 모았습니다.</p>
+    <div class="card">
+      <div class="chead">
+        <span class="ctitle">스킬이 목록에 안 보여요</span>
+      </div>
+      <pre>
+설정 → 기능 → 코드 실행이 꺼져 있는지 확인하세요.
+업로드 직후에는 보안 검사에 1~2분 걸립니다. 잠시 뒤 새로고침해 보세요.</pre
+      >
+    </div>
+    <div class="card">
+      <div class="chead"><span class="ctitle">스킬이 안 불려와요</span></div>
+      <pre>
+프롬프트에 스킬 이름을 직접 적어보세요. "야옹이 스킬로 …"처럼요.
+그래도 안 되면 SKILL.md의 description에 실제로 쓸 말을 더 적어야 합니다.</pre
+      >
+    </div>
+    <div class="card">
+      <div class="chead"><span class="ctitle">업로드가 안 돼요</span></div>
+      <pre>
+ZIP을 풀지 말고 그대로 올려야 합니다.
+압축 안에 SKILL.md 파일이 들어 있어야 합니다.</pre
+      >
+    </div>
+    <div class="card">
+      <div class="chead">
+        <span class="ctitle">원본 파일이 덮어써졌어요</span>
+      </div>
+      <pre>
+프롬프트 맨 앞에 "원본은 그대로 두고 사본으로 만들어줘"를 먼저 적으세요.
+중요한 원고는 복사본을 따로 두고 실습하시는 편이 안전합니다.</pre
+      >
+    </div>
+    <div class="card">
+      <div class="chead">
+        <span class="ctitle">원고가 너무 길어서 느려요</span>
+      </div>
+      <pre>
+장 단위로 나눠서 돌리세요. 한 번에 다 넣는 것보다 정확도도 높습니다.</pre
+      >
+    </div>
+  </section>
+
+  <footer>
+    <span>한국출판문화산업진흥원 · 생성형 AI 활용 특강 실습편</span>
+    <span>윤가희 · 위키북스</span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    // 복사 버튼 · 완료 표시 주입
+    document.querySelectorAll(".card[data-k]").forEach(function (card) {
+      var pre = card.querySelector("pre");
+      var foot = card.querySelector(".cfoot");
+      if (!pre || !foot) return;
+      var b = document.createElement("button");
+      b.className = "copy";
+      b.type = "button";
+      b.textContent = "복사";
+      b.addEventListener("click", function () {
+        var t = pre.innerText;
+        var done = function () {
+          b.textContent = "복사했습니다";
+          b.classList.add("ok");
+          setTimeout(function () {
+            b.textContent = "복사";
+            b.classList.remove("ok");
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).then(done, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = t;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            done();
+          } catch (e) {
+            b.textContent = "직접 선택해 주세요";
+          }
+          document.body.removeChild(ta);
+        }
+      });
+      var m = document.createElement("button");
+      m.className = "mark";
+      m.type = "button";
+      m.textContent = "완료";
+      var key = "pb_" + card.dataset.k;
+      try {
+        if (localStorage.getItem(key) === "1") {
+          m.classList.add("on");
+          card.classList.add("done");
+        }
+      } catch (e) {}
+      m.addEventListener("click", function () {
+        var on = m.classList.toggle("on");
+        card.classList.toggle("done", on);
+        try {
+          on ? localStorage.setItem(key, "1") : localStorage.removeItem(key);
+        } catch (e) {}
+      });
+      foot.appendChild(b);
+      foot.appendChild(m);
+    });
+
+    // 스크롤 스파이
+    var links = Array.prototype.slice.call(
+      document.querySelectorAll(".chips a"),
+    );
+    var map = {};
+    links.forEach(function (a) {
+      var el = document.querySelector(a.getAttribute("href"));
+      if (el) map[el.id] = a;
+    });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              links.forEach(function (a) {
+                a.classList.remove("on");
+              });
+              if (map[en.target.id]) map[en.target.id].classList.add("on");
+            }
+          });
+        },
+        { rootMargin: "-60px 0px -70% 0px", threshold: 0 },
+      );
+      Object.keys(map).forEach(function (id) {
+        io.observe(document.getElementById(id));
+      });
+    }
+  })();
+</script>
